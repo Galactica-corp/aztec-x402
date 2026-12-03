@@ -65,15 +65,15 @@ back privately.
 
 ### Dependencies
 
-Take the aztec-x402 packages from the release that contains this integration (later than `1.2.0`), plus the SDK at
+Take the aztec-x402 packages from the release that contains this integration (`1.3.0`), plus the SDK at
 the exact version the x402 packages pin:
 
 ```sh
 npm install @galactica-net/x402-agent @galactica-net/x402-mechanism @galactica-net/x402-middleware \
-  @galactica-net/inference-money-core@0.4.0
+  @galactica-net/inference-money-core@1.0.0
 ```
 
-The SDK pins its `@aztec-labs/*` dependencies exactly (`6.0.0` for 0.4.0); use the same release everywhere in
+The SDK pins its `@aztec-labs/*` dependencies exactly (`6.0.0` for 1.0.0); use the same release everywhere in
 your server, or the two copies of the SDK disagree about artifacts and addresses. Never set `SEED` in a process that
 loads the SDK: importing it throws.
 
@@ -87,7 +87,7 @@ import { TESTNET_MANIFEST } from "@galactica-net/inference-money-core/deployment
 const USDC = TESTNET_MANIFEST.l2.token.address; // 6 decimals, like tUSDC
 ```
 
-| Testnet (Aztec 6.0.0, SDK 0.4.0) | Address |
+| Testnet (Aztec 6.0.0, SDK 1.0.0) | Address |
 |---|---|
 | USDC (inference-money) | `0x2609810ea3dbc6b7da45970fcda8c60b2f33cf5d030cf7758075e1e14eb3ef44` |
 | tUSDC (AIP-20, faucet) | `0x27d92f6c4b7890ca4fca1487f2e042984c7427bd210bbc65a544237c11d61fff` |

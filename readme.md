@@ -317,7 +317,7 @@ bun run build
 cd packages/client
 bun pm pack
 tar -xOf galactica-net-x402-client-<version>.tgz package/package.json
-# dependencies should be concrete semver (e.g. "1.2.0"), not "workspace:*"
+# dependencies should be concrete semver (e.g. "1.3.0"), not "workspace:*"
 
 # 5. Log in with npm. Bun has no login command (`bun npm login` is a missing
 #    script, and this Bun version has no `bun pm login`). `bun publish` uses
