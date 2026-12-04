@@ -1,7 +1,7 @@
 {
   "name": "@galactica-net/aztec-x402",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "x402 HTTP 402 payment protocol for Aztec private stablecoins",
   "author": "Galactica Network",
   "license": "Apache-2.0",
@@ -22,6 +22,7 @@
   "scripts": {
     "build": "bun run --filter '*' build",
     "test": "bun run --filter '*' test",
+    "check:pack": "bun scripts/check-pack.ts",
     "lint": "oxlint --config .oxlintrc.json packages/",
     "clean": "bun run --filter '*' clean",
     "setup": "NODE_URL=${NODE_URL:-https://aztec-testnet.drpc.org} AZTEC_NETWORK=aztec:testnet USE_SPONSORED_FPC=true bun run ./packages/demo/src/aztec/setup.ts",
