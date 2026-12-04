@@ -65,7 +65,7 @@ back privately.
 
 ### Dependencies
 
-Take the aztec-x402 packages from the release that contains this integration (`1.3.0`), plus the SDK at
+Take the aztec-x402 packages from the release that contains this integration (`1.3.1`), plus the SDK at
 the exact version the x402 packages pin:
 
 ```sh

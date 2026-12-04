@@ -313,19 +313,25 @@ bun install
 # 3. Build
 bun run build
 
-# 4. Verify rewritten deps before publishing (optional)
+# 4. Pack every public package, install the tarballs outside the repo, and import
+#    each export under Bun and Node. This fails when a `bun` entry imports a source
+#    file the tarball omits, or when a tarball contains tests, fixtures, or secrets.
+#    `bun publish` runs it again via prepublishOnly.
+bun run check:pack
+
+# 5. Verify rewritten deps before publishing (optional; check:pack also does this)
 cd packages/client
 bun pm pack
 tar -xOf galactica-net-x402-client-<version>.tgz package/package.json
-# dependencies should be concrete semver (e.g. "1.3.0"), not "workspace:*"
+# dependencies should be concrete semver (e.g. "1.3.1"), not "workspace:*"
 
-# 5. Log in with npm. Bun has no login command (`bun npm login` is a missing
+# 6. Log in with npm. Bun has no login command (`bun npm login` is a missing
 #    script, and this Bun version has no `bun pm login`). `bun publish` uses
 #    the credentials `npm login` writes.
 npm login
 npm whoami
 
-# 6. Publish each public package with Bun
+# 7. Publish each public package with Bun, in dependency order
 cd packages/core && bun publish
 cd ../mechanism && bun publish
 cd ../client && bun publish
